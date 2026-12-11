@@ -13,7 +13,7 @@ const News = (props) => {
     props.setProgress(0);
     setLoading(true);
 
-    const url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&page=${pageNo}&pageSize=${props.pageSize}&apiKey=68c074ae99704f1c9e5571e39ecb2f54`;
+    const url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&page=${pageNo}&pageSize=${props.pageSize}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}`;
     const data = await fetch(url);
     const parseData = await data.json();
 
@@ -47,7 +47,7 @@ const News = (props) => {
   // fetchMoreData = async () => {
   //   const nextPage = page + 1;
   //   setLoading(true);
-  //   const url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&page=${nextPage}&pageSize=${props.pageSize}&apiKey=68c074ae99704f1c9e5571e39ecb2f54`;
+  //   const url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&page=${nextPage}&pageSize=${props.pageSize}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}`;
   //   const data = await fetch(url);
   //   const parseData = await data.json();
   //   setArticles((prev) => [...prev, ...parseData.articles]);
